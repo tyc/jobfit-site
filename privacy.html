@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JobFit — Privacy Policy</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body { font: 15px/1.6 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+      h1 { font-size: 24px; margin: 0 0 4px; }
+      h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .05em; opacity: .7; margin: 28px 0 8px; }
+      .muted { opacity: .7; }
+      table { border-collapse: collapse; width: 100%; font-size: 14px; }
+      th, td { border: 1px solid #8884; text-align: left; padding: 6px 10px; vertical-align: top; }
+      ul { padding-left: 20px; }
+      code { font-size: 13px; }
+      hr { border: none; border-top: 1px solid #8884; margin: 28px 0; }
+    </style>
+  </head>
+  <body>
+    <h1>JobFit — Privacy Policy</h1>
+    <p class="muted">Last updated: 2026-11-26</p>
+
+    <p>
+      JobFit is a Chrome extension (Manifest V3) that helps you score a LinkedIn job against your own
+      CV, tailor the CV, and draft a cover letter.
+    </p>
+    <p>
+      JobFit is <strong>bring-your-own-key</strong> and has <strong>no developer-operated backend</strong>.
+      The publisher runs no server, receives none of your data, and cannot see it.
+    </p>
+
+    <h2>What JobFit processes</h2>
+    <table>
+      <thead>
+        <tr><th>Data</th><th>Where it comes from</th><th>Where it goes</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>LinkedIn job page content (title, company, location, description)</td>
+          <td>Read locally from the page you have open</td>
+          <td>Sent to <strong>your</strong> chosen LLM provider to score/tailor; kept only in your browser's extension storage as a bounded local cache</td>
+        </tr>
+        <tr>
+          <td>Your CV and cover-letter content</td>
+          <td>You enter it (markdown, or a link-shared Google Docs / Drive <code>.md</code>)</td>
+          <td>Stored locally; sent to <strong>your</strong> LLM provider when you run Score / CV / Cover letter</td>
+        </tr>
+        <tr>
+          <td>Your LLM API key</td>
+          <td>You enter it in Options</td>
+          <td>Stored <strong>only</strong> in the extension's background storage and used only to call your provider's API. It is never read back into any page and never sent to the publisher</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Network transfers</h2>
+    <p>JobFit talks only to endpoints you configure or authorise:</p>
+    <ul>
+      <li><strong>Your LLM provider</strong> (e.g. <code>https://api.anthropic.com</code>), using your API key.</li>
+      <li><strong>LinkedIn</strong> pages, read locally. JobFit never posts, applies, or submits anything on your behalf.</li>
+      <li><strong>Google APIs</strong> — only if you choose to use the optional Google Drive / Sheets export (below), acting on <strong>your</strong> Google account.</li>
+    </ul>
+    <p>There is no publisher server, no analytics, no advertising, and no data sale.</p>
+
+    <h2>What is stored, and for how long</h2>
+    <ul>
+      <li><strong>API key:</strong> in the extension's background <code>chrome.storage</code> only.</li>
+      <li><strong>CV profile, options, and cached scores / CVs / letters:</strong> in your browser's extension storage.</li>
+      <li><strong>Delete everything:</strong> Options → <em>Delete all local data</em> wipes all locally stored data.</li>
+    </ul>
+
+    <h2>Google APIs (optional)</h2>
+    <p>
+      If you enable the optional Google Drive / Sheets export, JobFit uses
+      <code>chrome.identity.getAuthToken</code> to sign in to <strong>your</strong> Google account and
+      requests only the <strong><code>drive.file</code></strong> scope, which limits access to files
+      JobFit itself creates (it cannot read your other Drive files). It then saves the prepared CV /
+      cover letter to your own Drive and appends a row to a spreadsheet it creates in your account.
+      This feature may be disabled in the current version.
+    </p>
+
+    <h2>Google API Limited Use</h2>
+    <p>
+      JobFit's use of Google APIs is limited to providing its single purpose. JobFit does not use
+      Google user data for advertising, does not sell it, and does not transfer it except as needed
+      to provide this feature on your behalf.
+    </p>
+
+    <h2>Security</h2>
+    <p>
+      Secrets are kept in the extension's background service worker and are not exposed to content
+      scripts or page UI. You bring your own API key; the publisher never handles it.
+    </p>
+
+    <h2>Changes</h2>
+    <p>Material changes to this policy will be reflected here with an updated date.</p>
+
+    <h2>Contact</h2>
+    <p>Email: <a href="mailto:tehn.yit.chin@gmail.com">tehn.yit.chin@gmail.com</a></p>
+  </body>
+</html>

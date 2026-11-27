@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JobFit — tailored CVs and cover letters for LinkedIn jobs</title>
+    <meta
+      name="description"
+      content="Score a LinkedIn job against your CV, tailor the CV without inventing anything, and draft a cover letter. Bring your own LLM key."
+    />
+    <meta name="google-site-verification" content="rJYAVnXw0zDiciJKC9zTPj5kqjHVvZUIyzmg0bLRwC8" />
+    <style>
+      :root { color-scheme: light dark; --accent: #0a66c2; }
+      body { font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; max-width: 720px; margin: 0 auto; padding: 56px 20px 64px; }
+      h1 { font-size: 30px; margin: 0 0 6px; }
+      .tag { font-size: 18px; opacity: .8; margin: 0 0 24px; }
+      p { margin: 0 0 16px; }
+      ul { padding-left: 20px; }
+      li { margin-bottom: 4px; }
+      .cta { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; padding: 12px 20px; border-radius: 999px; margin: 8px 0 24px; }
+      .cta:hover { background: #004182; }
+      .muted { opacity: .7; font-size: 14px; }
+      footer { margin-top: 48px; border-top: 1px solid #8884; padding-top: 16px; font-size: 14px; opacity: .8; }
+      a { color: var(--accent); }
+      code { font-size: 14px; }
+    </style>
+  </head>
+  <body>
+    <h1>JobFit</h1>
+    <p class="tag">Score, tailor, and apply — without the made-up stuff.</p>
+
+    <p>
+      JobFit is a Chrome extension that runs on LinkedIn job pages. Open a job and it reads the
+      posting, scores it against your own CV, tailors the CV to the role, and drafts a matching
+      cover letter. It works on your machine and has no JobFit server.
+    </p>
+
+    <ul>
+      <li><strong>Score</strong> — a 0–100 fit score with evidence-cited matches and honest must-have / nice-to-have gaps.</li>
+      <li><strong>Tailor the CV</strong> — reorders and rewords your existing CV, with a change log.</li>
+      <li><strong>Cover letter</strong> — adapted from your own base letter and notes, in the advert's language.</li>
+      <li><strong>Print</strong> — one-click print / save as PDF.</li>
+    </ul>
+
+    <p>
+      Every tailored bullet traces back to a source bullet in your CV by id, and every number must
+      already exist in your CV or the advert — if it doesn't, the output is rejected, not shown. You
+      bring your own LLM API key; the publisher never sees your data.
+    </p>
+
+    <a class="cta" href="https://chromewebstore.google.com/detail/jobfit/ffekfiapnkfojkhldgcihkcapeegejok">
+      Add JobFit to Chrome
+    </a>
+
+    <p class="muted">
+      Single user, single CV, no account. JobFit never clicks Apply or Easy Apply on your behalf.
+    </p>
+
+    <footer>
+      <p>
+        <a href="privacy.html">Privacy policy</a> ·
+        Contact: <a href="mailto:tehn.yit.chin@gmail.com">tehn.yit.chin@gmail.com</a>
+      </p>
+    </footer>
+  </body>
+</html>
