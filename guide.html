@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JobFit — User Guide</title>
+    <meta
+      name="description"
+      content="How to install and use JobFit: set up your LLM key and CV, score a job, tailor the CV, draft a cover letter, and log the application."
+    />
+    <style>
+      :root { color-scheme: light dark; --accent: #0a66c2; }
+      body { font: 16px/1.65 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; max-width: 760px; margin: 0 auto; padding: 56px 20px 64px; }
+      h1 { font-size: 30px; margin: 0 0 6px; }
+      h2 { font-size: 22px; margin: 36px 0 10px; padding-top: 12px; border-top: 1px solid #8884; }
+      h3 { font-size: 17px; margin: 22px 0 8px; }
+      .tag { font-size: 18px; opacity: .8; margin: 0 0 24px; }
+      p { margin: 0 0 14px; }
+      ul, ol { padding-left: 22px; }
+      li { margin-bottom: 5px; }
+      a { color: var(--accent); }
+      code { font-size: 14px; background: #8883; padding: 1px 5px; border-radius: 4px; }
+      table { border-collapse: collapse; width: 100%; margin: 8px 0 16px; font-size: 15px; }
+      th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid #8884; vertical-align: top; }
+      th { font-weight: 600; }
+      .cta { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; padding: 11px 18px; border-radius: 999px; margin: 8px 0 8px; }
+      .cta:hover { background: #004182; }
+      .card { background: #8881; border: 1px solid #8884; border-radius: 12px; padding: 14px 18px; margin: 14px 0; }
+      .muted { opacity: .75; font-size: 14px; }
+      nav { font-size: 14px; margin-bottom: 28px; }
+      nav a { margin-right: 12px; }
+      footer { margin-top: 48px; border-top: 1px solid #8884; padding-top: 16px; font-size: 14px; opacity: .8; }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="guide.html">User guide</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+
+    <h1>JobFit — User Guide</h1>
+    <p class="tag">Score, tailor, and apply — without the made-up stuff.</p>
+
+    <p>
+      JobFit is a Chrome extension that helps you apply for jobs. Open a posting on LinkedIn and
+      JobFit reads it, scores it against your own CV, tailors the CV to the role, drafts a matching
+      cover letter, and — when you ask — saves the documents to your Google Drive and logs the
+      application to a Google Sheet. It runs entirely on <strong>your</strong> machine, with
+      <strong>your own LLM API key</strong>. There is no JobFit server.
+    </p>
+
+    <div class="card">
+      <p><strong>What JobFit will never do:</strong></p>
+      <ul>
+        <li>
+          <strong>It never applies for you.</strong> It prepares material; you review and submit. No
+          button clicks Apply or Easy Apply.
+        </li>
+        <li>
+          <strong>It never invents anything.</strong> Every tailored bullet traces back to a bullet in
+          your CV by id, and every number must already exist in your CV or the advert. Output that
+          fails these checks is rejected and rewritten, never shown.
+        </li>
+      </ul>
+    </div>
+
+    <h2>1. Install</h2>
+    <ol>
+      <li>Install <strong>JobFit</strong> from the Chrome Web Store (Chrome 110+).</li>
+      <li>
+        The options page opens on first install. Read and accept the data-processing notice, then
+        continue.
+      </li>
+    </ol>
+    <a class="cta" href="https://chromewebstore.google.com/detail/jobfit/ffekfiapnkfojkhldgcihkcapeegejok">Add JobFit to Chrome</a>
+
+    <h2>2. One-time setup</h2>
+    <p class="muted">
+      Open the options page any time via <code>chrome://extensions</code> → <strong>JobFit</strong> →
+      <strong>Details</strong> → <strong>Extension options</strong>.
+    </p>
+
+    <h3>2.1 Your LLM key</h3>
+    <ol>
+      <li>Generate an API key with your provider (Anthropic).</li>
+      <li>In <strong>LLM</strong>, paste it into <strong>API key</strong>.</li>
+      <li>
+        Pick a <strong>model per purpose</strong> — a capable model for <strong>Score</strong>, a
+        cheaper one for <strong>Tailor</strong> and <strong>Cover letter</strong>, is a common and
+        cost-effective split. Use <strong>List models</strong> to load the exact ids your key can use.
+      </li>
+      <li>Save. The key is write-only and stored only in the extension's background storage.</li>
+    </ol>
+    <p class="muted">The key is never shown again, and it is not included in the JSON export.</p>
+
+    <h3>2.2 Your CV</h3>
+    <ol>
+      <li>In <strong>CV profile</strong>, paste your CV as markdown, load a <code>.md</code> file, or
+        import a link-shared Google Doc / Drive <code>.md</code> link. <strong>Load example CV</strong>
+        shows the expected format.</li>
+      <li>Check the live preview, then Save.</li>
+    </ol>
+    <ul>
+      <li>Keep each bullet <strong>one achievement</strong>, with the number in it. Numbers you leave
+        out can never appear in the tailored CV.</li>
+      <li>Use <code>## Languages</code> and <code>## Certifications</code> if you want them printed.</li>
+      <li>You can add a signature (<code>## Signature</code>) and a photo (Google Drive link);
+        images are inlined for reliable printing.</li>
+    </ul>
+
+    <h3>2.3 Your cover letter (optional)</h3>
+    <p>
+      Paste a <strong>base letter</strong> (your voice and standing points) and any
+      <strong>standing notes</strong> (real motivations, preferences, facts the model may use), or
+      load them from a Google Docs/Drive link. A <strong>voice / tone</strong> is optional. With no
+      base letter, JobFit writes the letter from scratch using your CV.
+    </p>
+
+    <h3>2.4 Salary and dates (optional)</h3>
+    <ul>
+      <li><strong>Expected salary</strong> fills <code>[EXPECTED_SALARY]</code>.</li>
+      <li><strong>Available from</strong> fills <code>[START_DATE]</code> and also counts as a
+        declared availability.</li>
+    </ul>
+    <p>
+      JobFit writes a salary or start-date sentence only when the advert asks for it, and the app
+      fills the value — so the model never invents a figure.
+    </p>
+
+    <h3>2.5 Declared facts</h3>
+    <p>
+      The letter may only assert commitments <strong>you</strong> declare here:
+      <strong>relocation</strong>, <strong>work authorization / visa</strong>,
+      <strong>notice period</strong>, and <strong>willingness to travel</strong>. Leave a field blank
+      and JobFit will never claim it — a letter that does is automatically rejected and rewritten.
+    </p>
+
+    <h3>2.6 Google Drive &amp; Sheets (optional)</h3>
+    <p>
+      Only needed to save documents to Drive or log applications to a Sheet. The first time you use
+      <strong>Push to Cloud</strong>, Chrome asks you to sign in. JobFit requests a single,
+      non-sensitive scope (<code>drive.file</code>) — it can only see the files it creates, not the
+      rest of your Drive. It creates a <strong>“JobFit Applications”</strong> spreadsheet on first
+      use and recreates it automatically if you delete it.
+    </p>
+
+    <h2>3. Using JobFit on a job</h2>
+    <p>
+      Open any <code>https://www.linkedin.com/jobs/view/&lt;id&gt;/</code> page while signed in. A
+      small panel appears in the bottom-right corner. The job is captured automatically shortly after
+      the page loads, so the <strong>JobFit</strong> button is only needed to force a fresh capture.
+    </p>
+    <table>
+      <thead><tr><th>Button</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><strong>JobFit</strong></td><td>Re-capture the job from the current page.</td></tr>
+        <tr><td><strong>Score</strong></td><td>Scores the job 0–100 against your CV, with matches and gaps.</td></tr>
+        <tr><td><strong>CV</strong></td><td>Builds the tailored CV and opens a print-preview tab.</td></tr>
+        <tr><td><strong>Print CV</strong></td><td>Re-opens the CV print preview (e.g. if the popup was blocked).</td></tr>
+        <tr><td><strong>CL</strong></td><td>Drafts the cover letter and opens a print-preview tab.</td></tr>
+        <tr><td><strong>Print CL</strong></td><td>Re-opens the cover-letter print preview.</td></tr>
+        <tr><td><strong>Push to Cloud</strong></td><td>Opens the salary form, then saves the CV + letter to Drive and logs the application to your Sheet.</td></tr>
+      </tbody>
+    </table>
+    <p>A typical run: <strong>Score → CV → CL → Print CV / Print CL</strong>, then <strong>Push to Cloud</strong>.</p>
+    <p>
+      If JobFit cannot read a page, the panel shows what it captured and offers a
+      <strong>manual paste</strong> fallback; everything downstream works the same. The
+      <strong>CV</strong> and <strong>CL</strong> buttons open a print-preview tab — use the browser's
+      print dialog and choose <strong>Save as PDF</strong>.
+    </p>
+
+    <h2>4. Reading the output</h2>
+    <h3>Fit bands</h3>
+    <table>
+      <thead><tr><th>Band</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Strong</strong></td><td>You clearly meet the core requirements.</td></tr>
+        <tr><td><strong>Solid</strong></td><td>A good match with a few gaps worth addressing.</td></tr>
+        <tr><td><strong>Stretch</strong></td><td>Reachable, but you'd need to close real gaps.</td></tr>
+        <tr><td><strong>Weak</strong></td><td>Missing several must-haves; probably not worth it.</td></tr>
+      </tbody>
+    </table>
+    <p>
+      Gaps are colour-coded: <strong>must-have</strong> gaps in red, <strong>nice-to-have</strong> in
+      yellow, and a bridgeable gap gets an orange <strong>Near</strong> marker. Every match cites the
+      CV items it is based on.
+    </p>
+
+    <h3>Change logs</h3>
+    <p>
+      The CV and cover-letter results include a colour-coded change log explaining what JobFit changed
+      and why — <em>promote</em>, <em>reword</em>, <em>reorder</em>, <em>drop</em> on the CV; and
+      <em>emphasise</em>, <em>replace</em>, <em>trim</em>, <em>localise</em> on the letter.
+    </p>
+
+    <h3>The no-fabrication guarantee</h3>
+    <p>Before anything is shown, JobFit validates the model's output:</p>
+    <ul>
+      <li>every cited CV item id exists;</li>
+      <li>every rewritten bullet names its source bullet(s);</li>
+      <li>no number appears that isn't in its source (the CV, the advert, or your notes);</li>
+      <li>the cover letter matches the advert's language, cites the CV items it uses, doesn't assert
+        an undeclared commitment, and leaves no placeholder unfilled.</li>
+    </ul>
+    <p>
+      If validation fails, JobFit retries once with the errors fed back; if it still fails, the output
+      is rejected with a readable error rather than shown.
+    </p>
+
+    <h2>5. Privacy</h2>
+    <ul>
+      <li><strong>Local-first.</strong> Your CV, settings, cache and API key stay on your device.</li>
+      <li><strong>No backend, no telemetry.</strong> Nothing is sent to the publisher.</li>
+      <li><strong>Your destinations.</strong> Job/CV text goes only to the LLM provider you configure;
+        Drive/Sheets use your own Google account.</li>
+      <li><strong>Delete anytime.</strong> Options → <strong>Delete all local data</strong>.</li>
+    </ul>
+
+    <h2>6. Troubleshooting</h2>
+    <table>
+      <thead><tr><th>Symptom</th><th>Fix</th></tr></thead>
+      <tbody>
+        <tr><td>“No API key set”</td><td>Add your key in Options → LLM and Save.</td></tr>
+        <tr><td>“400 … temperature … / … prefill …”</td><td>You're on an old build. Update JobFit.</td></tr>
+        <tr><td>“Couldn't read this job. Missing: …”</td><td>Layout changed or the page wasn't ready. Use the manual-paste fallback, or re-capture.</td></tr>
+        <tr><td>“response was cut off (max_tokens)”</td><td>Increase <strong>Max tokens per job</strong> in Options → Advanced.</td></tr>
+        <tr><td>“JobFit was updated. Refresh this page (F5)”</td><td>The extension was reloaded while the tab was open. Refresh the tab.</td></tr>
+        <tr><td>Google sign-in fails with <code>bad client id</code></td><td>You're testing an unpacked build with a different extension ID. Use the store build.</td></tr>
+        <tr><td>No Sheet row</td><td>Check you signed in to Google; a deleted sheet is recreated on the next push.</td></tr>
+        <tr><td>Letter rejected for a placeholder or an undeclared commitment</td><td>Remove the sentence, or declare the fact in Options → Cover letter → Declared facts.</td></tr>
+      </tbody>
+    </table>
+    <p class="muted">
+      The panel's <strong>Copy details</strong> / <strong>Copy HTML</strong> buttons (enable debug mode
+      in Options → Advanced) give you something concrete to share when reporting a problem.
+    </p>
+
+    <footer>
+      <p>
+        <a href="index.html">Home</a> ·
+        <a href="privacy.html">Privacy policy</a> ·
+        Contact: <a href="mailto:tehn.yit.chin@gmail.com">tehn.yit.chin@gmail.com</a>
+      </p>
+    </footer>
+  </body>
+</html>
