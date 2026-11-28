@@ -237,6 +237,65 @@
       in Options → Advanced) give you something concrete to share when reporting a problem.
     </p>
 
+    <h2>Appendix — CV sections JobFit recognises</h2>
+    <p>
+      JobFit parses your CV from <strong>markdown</strong>. It honours <code>##</code> headings
+      <strong>case-insensitively</strong>, matched by exact title. Everything before the first
+      <code>##</code> is the header.
+    </p>
+
+    <h3>Header (before the first <code>##</code>)</h3>
+    <table>
+      <thead><tr><th>Field</th><th>How to write it</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Name</strong></td><td><code># Your Name</code> (required; if there's no <code>#</code>, the first non-empty line is the name)</td></tr>
+        <tr><td><strong>Headline</strong></td><td><code>**Your Headline**</code> on the line after the name, or a bold run on the contact line</td></tr>
+        <tr><td><strong>Email</strong></td><td><code>you@example.com</code> or <code>[x](mailto:you@example.com)</code></td></tr>
+        <tr><td><strong>Phone</strong></td><td><code>+49 170 1234567</code></td></tr>
+        <tr><td><strong>Links</strong></td><td><code>[label](https://…)</code> or a bare <code>https://…</code></td></tr>
+        <tr><td><strong>Location</strong></td><td><code>City, Country</code> (a line with letters but no email/phone/URL)</td></tr>
+        <tr><td><strong>Photo</strong></td><td>an <code>![alt](url)</code> image line (Google Drive links work)</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Sections (<code>##</code>, case-insensitive)</h3>
+    <table>
+      <thead><tr><th>Purpose</th><th>Recognised headings</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Summary</strong></td><td><code>Summary</code>, <code>Profil</code>, <code>Zusammenfassung</code></td></tr>
+        <tr><td><strong>Experience</strong></td><td><code>Experience</code>, <code>Berufserfahrung</code>, <code>Erfahrungen</code></td></tr>
+        <tr><td><strong>Education</strong></td><td><code>Education</code>, <code>Ausbildung</code>, <code>Bildung</code></td></tr>
+        <tr><td><strong>Skills</strong></td><td><code>Skills</code>, <code>Kenntnisse</code>, <code>Fähigkeiten</code></td></tr>
+        <tr><td><strong>Certifications</strong></td><td><code>Certifications</code>, <code>Zertifikate</code>, <code>Zertifizierungen</code></td></tr>
+        <tr><td><strong>Languages</strong></td><td><code>Languages</code>, <code>Sprachen</code></td></tr>
+        <tr><td><strong>Signature</strong></td><td><code>Signature</code>, <code>Unterschrift</code></td></tr>
+      </tbody>
+    </table>
+
+    <h3>Format within each section</h3>
+    <ul>
+      <li><strong>Experience</strong> — <code>### Role — Company</code> (split on the last of
+        <code> — </code>, <code> – </code>, <code> - </code>, or <code> at </code>). An optional
+        meta line gives place and dates: <code>*City · 2021-03 – present*</code> (dates may sit on the
+        heading instead). Bullets are <code>- …</code>, each optionally ending with a tag hint
+        <code>[kubernetes, team]</code>. Dates: <code>2021-03</code>, <code>2021</code>,
+        <code>03/2021</code>, or <code>present</code>/<code>now</code>.</li>
+      <li><strong>Education</strong> — <code>- **Degree** — Institution (start – end)</code>.</li>
+      <li><strong>Skills</strong> — <code>- Name (Group)</code>, or a <code>### Group</code> heading
+        with pipe-separated names (<code>Python | Go</code>).</li>
+      <li><strong>Certifications</strong> — <code>- Name — Issuer (date)</code> (issuer and date optional).</li>
+      <li><strong>Languages</strong> — <code>- Language (Level)</code>, or <code>Name (Level) [, |] …</code>, or <code>Language: level</code>.</li>
+      <li><strong>Signature</strong> — text lines (may contain <code>[TodayDate]</code>) plus one <code>![signature](url)</code> image.</li>
+    </ul>
+    <div class="card">
+      <p>
+        <strong>Only these heading words are recognised.</strong> A section titled
+        <code>## Professional Experience</code> is ignored — rename it to one of the aliases above.
+        Numbers are treated as facts: keep metrics accurate, and keep headings/bullets stable to avoid
+        re-running cached results.
+      </p>
+    </div>
+
     <footer>
       <p>
         <a href="index.html">Home</a> ·
