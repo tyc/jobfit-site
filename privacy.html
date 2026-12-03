@@ -60,8 +60,9 @@
       <li><strong>Your LLM provider</strong> (e.g. <code>https://api.anthropic.com</code>), using your API key.</li>
       <li><strong>LinkedIn</strong> pages, read locally. JobFit never posts, applies, or submits anything on your behalf.</li>
       <li><strong>Google APIs</strong> — only if you choose to use the optional Google Drive / Sheets export (below), acting on <strong>your</strong> Google account.</li>
+      <li><strong>JobFit licence proxy</strong> (a small Cloudflare Worker) — only to check a subscription licence key you enter. It sees the key, never your CV, API key, or job data.</li>
     </ul>
-    <p>There is no publisher server, no analytics, no advertising, and no data sale.</p>
+    <p>There is no JobFit server, no analytics, no advertising, and no data sale.</p>
 
     <h2>What is stored, and for how long</h2>
     <ul>
@@ -85,6 +86,15 @@
       JobFit's use of Google APIs is limited to providing its single purpose. JobFit does not use
       Google user data for advertising, does not sell it, and does not transfer it except as needed
       to provide this feature on your behalf.
+    </p>
+
+    <h2>Payments and subscriptions (optional)</h2>
+    <p>
+      If you buy a JobFit subscription, the transaction is handled by <strong>Polar</strong>
+      (polar.sh) as the <strong>merchant of record</strong>. Polar processes your payment details and
+      billing email and is responsible for tax/VAT; your card details never reach the extension or the
+      publisher. The publisher receives your order and email from Polar (to provide your subscription)
+      and nothing else — see Polar's privacy policy for how they handle payment data.
     </p>
 
     <h2>Security</h2>
