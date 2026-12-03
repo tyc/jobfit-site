@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>JobFit — tailored CVs and cover letters for LinkedIn jobs</title>
+    <title>JobFit — tailored CVs and cover letters for LinkedIn &amp; Xing jobs</title>
     <meta
       name="description"
-      content="Score a LinkedIn job against your CV, tailor the CV without inventing anything, and draft a cover letter. Bring your own LLM key."
+      content="Score a LinkedIn or Xing job against your CV, tailor the CV without inventing anything, and draft a cover letter. See exactly what changed — and challenge it. Bring your own LLM key."
     />
     <meta name="google-site-verification" content="rJYAVnXw0zDiciJKC9zTPj5kqjHVvZUIyzmg0bLRwC8" />
     <style>
@@ -16,13 +16,16 @@
       .tag { font-size: 18px; opacity: .8; margin: 0 0 24px; }
       p { margin: 0 0 16px; }
       ul { padding-left: 20px; }
-      li { margin-bottom: 4px; }
-      .cta { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; padding: 12px 20px; border-radius: 999px; margin: 8px 0 24px; }
+      li { margin-bottom: 6px; }
+      .cta { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; padding: 12px 20px; border-radius: 999px; margin: 8px 20px 24px 0; }
       .cta:hover { background: #004182; }
+      .cta.secondary { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+      .cta.secondary:hover { background: #0a66c21a; }
       .muted { opacity: .7; font-size: 14px; }
       footer { margin-top: 48px; border-top: 1px solid #8884; padding-top: 16px; font-size: 14px; opacity: .8; }
       a { color: var(--accent); }
       code { font-size: 14px; }
+      .note { border-left: 3px solid var(--accent); padding: 2px 0 2px 14px; }
     </style>
   </head>
   <body>
@@ -31,31 +34,38 @@
     <p class="muted">Version <span class="ver">v0.4.0</span></p>
 
     <p>
-      JobFit is a Chrome extension that runs on LinkedIn job pages. Open a job and it reads the
-      posting, scores it against your own CV, tailors the CV to the role, and drafts a matching
-      cover letter. It works on your machine and has no JobFit server.
+      JobFit is a Chrome extension that runs on <strong>LinkedIn</strong> and <strong>Xing</strong> job
+      pages. Open a job and it reads the posting, scores it against your own CV, tailors the CV to the
+      role, and drafts a matching cover letter. It works on your machine and has no JobFit server.
     </p>
 
     <ul>
-      <li><strong>Score</strong> — a 0–100 fit score with evidence-cited matches and honest must-have / nice-to-have gaps.</li>
-      <li><strong>Tailor the CV</strong> — reorders and rewords your existing CV, with a change log.</li>
-      <li><strong>Cover letter</strong> — adapted from your own base letter and notes, in the advert's language.</li>
-      <li><strong>Print</strong> — one-click print / save as PDF.</li>
+      <li><strong>Score</strong> — a 0–100 fit score with a band (Strong / Solid / Stretch / Weak), evidence-cited matches, and honest must-have / nice-to-have gaps.</li>
+      <li><strong>Tailor the CV</strong> — reorders and rewords your existing CV (keeps your languages, certifications and signature), with a colour-coded change log — <em>and a drop audit</em> showing exactly which bullets were left out.</li>
+      <li><strong>Challenge it</strong> — disagree with a change or a dropped point? Add your reasoning and JobFit re-tailors with it, still refusing to invent anything.</li>
+      <li><strong>Cover letter</strong> — adapted from your own base letter and notes, written in the language of the advert.</li>
+      <li><strong>Print / save as PDF</strong> — clean, one-page layouts.</li>
+      <li><strong>Push to Cloud</strong> — save to <em>your</em> Google Drive, log the application to <em>your</em> Google Sheet, and see each job's status (applied / interview / offer / rejected) right on the posting.</li>
     </ul>
 
-    <p>
-      Every tailored bullet traces back to a source bullet in your CV by id, and every number must
-      already exist in your CV or the advert — if it doesn't, the output is rejected, not shown. You
-      bring your own LLM API key; the publisher never sees your data.
-    </p>
+    <div class="note">
+      <p>
+        <strong>No fabrication.</strong> Every tailored bullet traces back to a source bullet in your CV
+        by id, and every number must already exist in your CV or the advert — if it doesn't, the output
+        is rejected, not shown. And because the tools don't just trust themselves, you can <strong>see
+        what changed and what was dropped, and challenge it</strong>.
+      </p>
+      <p>
+        You bring your own LLM API key; the publisher never sees your CV, your key, or your job data.
+      </p>
+    </div>
 
-    <a class="cta" href="https://chromewebstore.google.com/detail/jobfit/ffekfiapnkfojkhldgcihkcapeegejok">
-      Add JobFit to Chrome
-    </a>
+    <a class="cta" href="https://chromewebstore.google.com/detail/jobfit/ffekfiapnkfojkhldgcihkcapeegejok">Add JobFit to Chrome</a>
+    <a class="cta secondary" href="pricing.html">See pricing — free 14-day trial</a>
 
     <p class="muted">
-      Single user, single CV, no account. JobFit never clicks Apply or Easy Apply on your behalf.
-      New here? Read the <a href="guide.html">user guide</a>.
+      Single user, single CV, no account. JobFit never clicks Apply or Easy Apply on your behalf. New
+      here? Read the <a href="guide.html">user guide</a>.
     </p>
 
     <footer>
