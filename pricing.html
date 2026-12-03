@@ -28,6 +28,8 @@
       .plan .duration { opacity: .7; font-size: 14px; margin: 0 0 10px; }
       .plan .amount { font-size: 26px; font-weight: 700; margin: 0 0 2px; }
       .plan .per { opacity: .65; font-size: 13px; margin: 0 0 14px; }
+      .save { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #fff; background: #16a34a; border-radius: 999px; padding: 2px 8px; margin-left: 6px; vertical-align: middle; }
+      .plan .per s { opacity: .8; }
       .cta { display: block; text-align: center; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; padding: 11px 18px; border-radius: 999px; }
       .cta:hover { background: #004182; }
       .badge { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #fff; background: var(--accent); border-radius: 999px; padding: 2px 9px; margin-bottom: 8px; }
@@ -51,14 +53,14 @@
     </p>
 
     <!--
-      NOTE: the checkout links below are Polar SANDBOX links, and the amounts
-      are placeholders — replace both with the production values before launch.
+      NOTE: the checkout links below are Polar SANDBOX links — replace with the
+      production links before launch.
     -->
     <div class="plans">
       <div class="plan">
         <h3>Bronze</h3>
         <p class="duration">1 month</p>
-        <p class="amount">€<span data-price="bronze">—</span></p>
+        <p class="amount">€12,99</p>
         <p class="per">per month of access</p>
         <a class="cta" href="https://sandbox-api.polar.sh/v1/checkout-links/polar_cl_1Q0D7JIujX0wGutrK4XonoWqvziyy3c4wXFol03BHN6/redirect">Choose 1 month</a>
       </div>
@@ -66,15 +68,15 @@
         <span class="badge">Most popular</span>
         <h3>Silver</h3>
         <p class="duration">3 months</p>
-        <p class="amount">€<span data-price="silver">—</span></p>
-        <p class="per">per 3 months of access</p>
+        <p class="amount">€35,07 <span class="save">Save 10%</span></p>
+        <p class="per"><s>€38,97</s> · per 3 months</p>
         <a class="cta" href="https://sandbox-api.polar.sh/v1/checkout-links/polar_cl_1PeHYvmhjUOQT88QxUODwxutAh7V8NEyXbHrB2fVQSj/redirect">Choose 3 months</a>
       </div>
       <div class="plan">
         <h3>Gold</h3>
         <p class="duration">6 months</p>
-        <p class="amount">€<span data-price="gold">—</span></p>
-        <p class="per">per 6 months of access</p>
+        <p class="amount">€62,35 <span class="save">Save 20%</span></p>
+        <p class="per"><s>€77,94</s> · per 6 months</p>
         <a class="cta" href="https://sandbox-api.polar.sh/v1/checkout-links/polar_cl_B0MSr7BOEBzIVtKRuL5LDu9q9qwgmdc2oeXoU2L5o7D/redirect">Choose 6 months</a>
       </div>
     </div>
