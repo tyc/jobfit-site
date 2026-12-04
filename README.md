@@ -51,6 +51,7 @@ tag is needed.
 
 ## Support email
 
-`tehn.yit.chin@gmail.com` — already set in `index.html`, `privacy.html`, `docs/PRIVACY.md` and
+`support@powerbank.energy` — a domain redirect to the owner's inbox (set up at the registrar).
+Already set in `index.html`, `guide.html`, `pricing.html`, `privacy.html`, `docs/PRIVACY.md` and
 `docs/privacy.html`. Keep them in sync, and use the same address for the Chrome Web Store
-listing's support field.
+listing's support field and the Polar support email.
