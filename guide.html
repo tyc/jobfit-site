@@ -42,14 +42,15 @@
 
     <h1>JobFit — User Guide</h1>
     <p class="tag">Score, tailor, and apply — without the made-up stuff.</p>
-    <p class="muted">Documents <strong>JobFit <span class="ver">v0.4.0</span></strong>.</p>
+    <p class="muted">Documents <strong>JobFit <span class="ver">v0.4.1</span></strong>.</p>
 
     <p>
-      JobFit is a Chrome extension that helps you apply for jobs. Open a posting on LinkedIn and
-      JobFit reads it, scores it against your own CV, tailors the CV to the role, drafts a matching
-      cover letter, and — when you ask — saves the documents to your Google Drive and logs the
-      application to a Google Sheet. It runs entirely on <strong>your</strong> machine, with
-      <strong>your own LLM API key</strong>. There is no JobFit server.
+      JobFit is a Chrome extension that helps you apply for jobs. Open a posting on
+      <strong>LinkedIn, Xing, Indeed or StepStone</strong> and JobFit reads it, scores it against your
+      own CV, tailors the CV to the role, drafts a matching cover letter, and — when you ask — saves
+      the documents to your Google Drive and logs the application to a Google Sheet. It runs entirely
+      on <strong>your</strong> machine, with <strong>your own LLM API key</strong>. There is no JobFit
+      server.
     </p>
 
     <div class="card">
@@ -90,17 +91,37 @@
     </p>
 
     <h3>2.1 Your LLM key</h3>
+    <p>
+      JobFit runs on <strong>your own</strong> LLM key, with a provider you choose:
+      <strong>Anthropic</strong> (native support, best quality and privacy — it does not train on your
+      data), <strong>Google Gemini</strong>, <strong>Groq</strong>, <strong>OpenRouter</strong>,
+      <strong>Mistral</strong>, <strong>Local (Ollama / LM Studio)</strong>, or
+      <strong>Custom</strong> (any OpenAI-compatible endpoint).
+    </p>
     <ol>
-      <li>Generate an API key with your provider (Anthropic).</li>
-      <li>In <strong>LLM</strong>, paste it into <strong>API key</strong>.</li>
       <li>
-        Pick a <strong>model per purpose</strong> — a capable model for <strong>Score</strong>, a
-        cheaper one for <strong>Tailor</strong> and <strong>Cover letter</strong>, is a common and
-        cost-effective split. Use <strong>List models</strong> to load the exact ids your key can use.
+        In <strong>LLM</strong>, choose a <strong>Provider</strong>. A named service fills in the
+        endpoint for you; only <strong>Custom</strong> shows a <strong>Base URL</strong> field.
+      </li>
+      <li>
+        Paste your <strong>API key</strong> (write-only). It is stored <em>per provider</em>, so
+        switching providers keeps each key.
+      </li>
+      <li>
+        Set a <strong>model per purpose</strong> — a capable model for <strong>Score</strong> and a
+        cheaper one for <strong>Tailor</strong> and <strong>Cover letter</strong> is a common,
+        cost-effective split. Click <strong>Fetch models</strong> for the exact ids your key can use,
+        then <strong>Test provider</strong> to confirm each one.
       </li>
       <li>Save. The key is write-only and stored only in the extension's background storage.</li>
     </ol>
-    <p class="muted">The key is never shown again, and it is not included in the JSON export.</p>
+    <p class="muted">
+      A cheap starter is <strong>OpenRouter</strong> (<code>openrouter.ai/keys</code>) with
+      <code>deepseek/deepseek-v4-pro</code> for Score and <code>deepseek/deepseek-v4-flash</code> for
+      Tailor / Cover letter. A free, card-less option is <strong>Google Gemini</strong>
+      (<code>gemini-flash-latest</code>) or <strong>Groq</strong>. The key is never shown again and is
+      not included in the JSON export.
+    </p>
 
     <h3>2.2 Your CV</h3>
     <ol>
@@ -155,9 +176,9 @@
 
     <h2>3. Using JobFit on a job</h2>
     <p>
-      Open any <code>https://www.linkedin.com/jobs/view/&lt;id&gt;/</code> page while signed in. A
-      small panel appears in the bottom-right corner. The job is captured automatically shortly after
-      the page loads, so the <strong>JobFit</strong> button is only needed to force a fresh capture.
+      Open a job on <strong>LinkedIn, Xing, Indeed or StepStone</strong> while signed in. A small panel
+      appears in the bottom-right corner. The job is captured automatically shortly after the page
+      loads, so the <strong>JobFit</strong> button is only needed to force a fresh capture.
     </p>
     <table>
       <thead><tr><th>Button</th><th>What it does</th></tr></thead>
@@ -231,6 +252,7 @@
       <thead><tr><th>Symptom</th><th>Fix</th></tr></thead>
       <tbody>
         <tr><td>“No API key set”</td><td>Add your key in Options → LLM and Save.</td></tr>
+        <tr><td>Provider test fails with 401/403/404/503</td><td>Wrong key, a blocked origin, a retired model id, or a rate limit. Check the message, re-pick the model with <strong>Fetch models</strong>, or try another provider.</td></tr>
         <tr><td>“400 … temperature … / … prefill …”</td><td>You're on an old build. Update JobFit.</td></tr>
         <tr><td>“Couldn't read this job. Missing: …”</td><td>Layout changed or the page wasn't ready. Use the manual-paste fallback, or re-capture.</td></tr>
         <tr><td>“response was cut off (max_tokens)”</td><td>Increase <strong>Max tokens per job</strong> in Options → Advanced.</td></tr>
